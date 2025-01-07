@@ -37,6 +37,9 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    - name: Install packages
+      run: sudo apt-get install libltdl-dev
+
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v2
       with:

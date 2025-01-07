@@ -39,6 +39,9 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    - name: Install packages
+      run: sudo apt-get install libltdl-dev
+
       # The distcheck build is run with the oldest version of perl we support,
       # in order to verify that we still support it.
     - name: Install Perl 5.14

@@ -79,8 +79,12 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Install packages
-      if: ${{ matrix.compiler == 'clang' }}
-      run: sudo apt-get install clang
+      run: |
+        packages="libltdl-dev"
+        if [ "$CC" = clang ]; then
+          packages="$packages clang"
+        fi
+        sudo apt-get install $packages
 
     - name: Versions of build tools
       id: build-tools

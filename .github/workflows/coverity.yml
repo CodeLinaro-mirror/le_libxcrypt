@@ -59,6 +59,9 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    - name: Install packages
+      run: sudo apt-get install libltdl-dev
+
     - name: Download Coverity Build Tool
       env:
         CVT_TOKEN: ${{ secrets.COVERITY_SCAN_TOKEN }}
